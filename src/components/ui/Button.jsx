@@ -20,14 +20,16 @@ const VARIANTS = {
   primary: 'border-transparent bg-black text-white not-disabled:hover:bg-brand-hover',
   secondary: 'border-transparent bg-surface text-ink not-disabled:hover:bg-surface-hover',
   inverse: 'border-black/20 bg-white text-black not-disabled:hover:bg-[#ececec]',
+  gold: 'border-transparent bg-gold text-black not-disabled:hover:bg-[#e2c27c]',
   outline: 'border-black/20 bg-white text-ink not-disabled:hover:border-ink',
   'ghost-inverse': 'border-white/40 text-white not-disabled:hover:border-white not-disabled:hover:bg-white/8',
 }
 
 /**
  * Pill-shaped button that renders as a link when given `to` or `href`.
- * @param {'primary'|'secondary'|'inverse'|'outline'|'ghost-inverse'} variant
+ * @param {'primary'|'secondary'|'gold'|'inverse'|'outline'|'ghost-inverse'} variant
  *   primary: black · secondary: light grey · inverse: white (for dark backgrounds)
+ *   gold: the main action on a dark background, one per section
  *   outline: bordered · ghost-inverse: bordered white text (for dark backgrounds)
  * @param {'sm'|'md'|'lg'} size
  */

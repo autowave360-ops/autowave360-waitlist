@@ -1,10 +1,8 @@
-import { Eyebrow, PhoneFrame } from '@/components/ui'
-import { WaitlistButton, useWaitlist } from '@/features/waitlist'
+import { PhoneFrame } from '@/components/ui'
+import { WaitlistButton } from '@/features/waitlist'
 import { DashboardMock, MatchScreen } from './screens'
 
-export default function Hero({ eyebrow, title, text, actions }) {
-  const { openWaitlist } = useWaitlist()
-
+export default function Hero({ title, highlight, text, actions }) {
   return (
     <section
       className="relative overflow-hidden bg-hero pt-[calc(var(--header-h)+64px)] text-white to-760:pt-[calc(var(--header-h)+40px)]"
@@ -16,15 +14,14 @@ export default function Hero({ eyebrow, title, text, actions }) {
       />
 
       <div className="page flex max-w-[760px] animate-[rise_0.8s_var(--ease-soft)_both] flex-col items-center text-center">
-        <Eyebrow onClick={() => openWaitlist()} withArrow>
-          {eyebrow}
-        </Eyebrow>
-        <h1 className="my-8 text-[clamp(36px,5.6vw,64px)] leading-[1.12] font-bold tracking-[-0.02em]">{title}</h1>
+        <h1 className="mb-8 text-[clamp(36px,5.6vw,64px)] leading-[1.12] font-bold tracking-[-0.02em]">
+          {title} <span className="text-gold">{highlight}</span>
+        </h1>
         <p className="mb-7 max-w-[600px] text-[18px] leading-[1.6] text-white/92 to-760:text-[16px]">{text}</p>
 
         <div className="flex flex-wrap justify-center gap-4 to-760:w-full to-760:max-w-80 to-760:flex-col">
-          {actions.map(({ label, icon: Icon, prefill }) => (
-            <WaitlistButton key={label} variant="inverse" size="lg" prefill={prefill}>
+          {actions.map(({ label, icon: Icon, variant, prefill }) => (
+            <WaitlistButton key={label} variant={variant} size="lg" prefill={prefill}>
               <Icon size={20} aria-hidden="true" />
               {label}
             </WaitlistButton>

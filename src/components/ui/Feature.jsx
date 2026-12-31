@@ -14,8 +14,8 @@ export default function Feature({ icon: Icon, title, text, variant = 'inline', c
         className={cn(
           'grid shrink-0 place-items-center',
           stacked
-            ? 'size-14 rounded-md bg-surface group-data-[tone=muted]/section:bg-white'
-            : 'size-10 rounded-full bg-black text-white',
+            ? 'size-14 rounded-md bg-gold/18 text-gold-deep group-data-[tone=muted]/section:bg-white'
+            : 'size-10 rounded-full bg-black text-gold',
         )}
         aria-hidden="true"
       >

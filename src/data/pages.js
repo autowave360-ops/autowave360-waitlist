@@ -1,5 +1,5 @@
 import { BadgeCheck, Car, GraduationCap, MapPin, Rocket, UserPlus, Wrench } from 'lucide-react'
-import { contactEmail, launchMarkets } from '@/data/footer'
+import { launchMarkets } from '@/data/footer'
 import { finalCta, learn, mechanics } from '@/data/home'
 import { ROUTES } from '@/router/paths'
 
@@ -31,7 +31,6 @@ export const homeAudiences = {
 
 export const servicesPage = {
   hero: {
-    eyebrow: 'Services',
     title: 'Everything your vehicle needs',
     text: 'One platform for every part of owning, fixing and understanding a vehicle, and the circular infrastructure behind it.',
   },
@@ -40,7 +39,6 @@ export const servicesPage = {
 
 export const carOwnersPage = {
   hero: {
-    eyebrow: 'Car owners',
     title: 'Trusted help, whenever your car needs it',
     text: 'Certified mechanics, emergency towing and AI diagnostics, all from one app.',
   },
@@ -49,7 +47,6 @@ export const carOwnersPage = {
 
 export const mechanicsPage = {
   hero: {
-    eyebrow: 'Mechanics',
     title: 'Reach more customers near you',
     text: 'Autowave brings the jobs to you, so you can focus on the work you do best.',
   },
@@ -71,7 +68,6 @@ export const mechanicsPage = {
 
 export const learnPage = {
   hero: {
-    eyebrow: 'Autowave Learn',
     title: 'Skills that keep Africa moving',
     text: 'Practical, AI-assisted auto-engineering courses, STEM education and technical certifications.',
   },
@@ -93,7 +89,6 @@ export const learnPage = {
 
 export const aboutPage = {
   hero: {
-    eyebrow: 'About us',
     title: 'Better vehicle care for Africa',
     text: 'We connect the people who own, fix, power and recycle vehicles.',
   },
@@ -102,17 +97,4 @@ export const aboutPage = {
     items: launchMarkets.map(({ title, lines }) => ({ icon: MapPin, title, text: lines.join('. ') })),
   },
   cta: finalCta,
-}
-
-export const faqPage = {
-  hero: {
-    eyebrow: 'FAQ',
-    title: 'Questions, answered',
-    text: 'What to know about the launch, the waitlist, mechanics and your data.',
-  },
-  contact: {
-    title: 'Still have a question?',
-    subtitle: 'Send us an email and our support team will help.',
-    cta: { label: 'Email support', href: `mailto:${contactEmail}` },
-  },
 }

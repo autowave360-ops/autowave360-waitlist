@@ -36,7 +36,7 @@ export default function BookingCard({ services, title, text, cta, listTitle, lis
               <strong className="block text-[14px] font-semibold">{name}</strong>
               <small className="block text-[13px] text-muted">{detail}</small>
             </span>
-            <Star size={22} className={saved ? 'fill-current text-black' : 'text-ink-soft'} />
+            <Star size={22} className={saved ? 'fill-current text-gold' : 'text-ink-soft'} />
           </li>
         ))}
       </ul>

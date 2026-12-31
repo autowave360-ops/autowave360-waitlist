@@ -10,10 +10,10 @@ export default function VerificationCard({ checks }) {
         </span>
         <div>
           <p className="flex items-center gap-1.5 font-display text-[20px] font-semibold">
-            Tunde A. <BadgeCheck size={18} />
+            Tunde A. <BadgeCheck size={18} className="text-gold" />
           </p>
           <p className="flex items-center gap-1.5 text-[14px] text-muted">
-            <Star size={13} fill="currentColor" /> 4.9 · Engine & electrical · Lagos
+            <Star size={13} fill="currentColor" className="text-gold" /> 4.9 · Engine & electrical · Lagos
           </p>
         </div>
       </div>

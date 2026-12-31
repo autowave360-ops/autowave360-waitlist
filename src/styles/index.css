@@ -22,7 +22,11 @@
   --color-brand: #000000;
   --color-brand-hover: #2b2b2b;
 
-  /* The only non-monochrome color: form errors must stay recognisable. */
+  /* Accent: main action, icons and key words. `gold` on dark surfaces, `gold-deep` on light ones. */
+  --color-gold: #d6b163;
+  --color-gold-deep: #8c6b2a;
+
+  /* Form errors must stay recognisable. */
   --color-danger: #d6261b;
 
   /* Shape */
@@ -161,19 +165,19 @@
 /* Soft vertical stripes with a glow from the top */
 @utility bg-hero {
   background:
-    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 255, 255, 0.12), transparent 70%),
+    radial-gradient(ellipse 70% 65% at 50% 0%, rgba(214, 177, 99, 0.24), transparent 70%),
     linear-gradient(90deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.35)) 0 0 / 88px 100%,
     #101010;
 }
 
 @utility bg-dots {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.85) 2.5px, transparent 3px);
+  background-image: radial-gradient(rgba(214, 177, 99, 0.75) 2.5px, transparent 3px);
   background-size: 35px 40px;
 }
 
 @utility bg-app-promo {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 30%),
+    radial-gradient(circle at 80% 100%, rgba(214, 177, 99, 0.2), transparent 50%),
     linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px) 0 0 / 120px 100%,
     #0b0b0b;
 }
@@ -181,9 +185,9 @@
 /* Blurred monochrome light leaks */
 @utility bg-light-leaks {
   background:
-    radial-gradient(circle at 30% 10%, rgba(255, 255, 255, 0.32), transparent 35%),
+    radial-gradient(circle at 30% 10%, rgba(214, 177, 99, 0.38), transparent 38%),
     radial-gradient(circle at 15% 85%, rgba(255, 255, 255, 0.12), transparent 40%),
-    radial-gradient(circle at 45% 70%, rgba(180, 180, 180, 0.3), transparent 40%),
+    radial-gradient(circle at 45% 70%, rgba(214, 177, 99, 0.16), transparent 40%),
     linear-gradient(120deg, #2a2a2a, #0a0a0a 70%);
 }
 
@@ -195,12 +199,12 @@
 }
 
 @utility bg-panel {
-  background: radial-gradient(circle at 85% 0%, rgba(255, 255, 255, 0.14), transparent 50%), var(--color-black);
+  background: radial-gradient(circle at 85% 0%, rgba(214, 177, 99, 0.24), transparent 50%), var(--color-black);
 }
 
 @utility bg-service {
   background:
-    radial-gradient(circle at 70% 70%, rgba(255, 255, 255, 0.14), transparent 60%),
+    radial-gradient(circle at 70% 70%, rgba(214, 177, 99, 0.16), transparent 60%),
     linear-gradient(160deg, #1d1d1d, #050505);
 }
 

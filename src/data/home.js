@@ -1,17 +1,18 @@
 import {
-  Activity, BatteryCharging, BookOpen, CalendarClock, Cpu, Fuel, GraduationCap, History, Lock, MapPin, Recycle,
-  ShieldCheck, Ship, Star, Store, Truck, Users, Wallet, Wrench,
+  Activity, BatteryCharging, BookOpen, CalendarClock, Cpu, Fuel, GraduationCap, History, Lock, ShieldCheck, Store,
+  Truck, Users, Wallet, Wrench,
 } from 'lucide-react'
+import { serviceItems } from '@/data/services'
 import { ROLE } from '@/data/waitlist'
-import { ROUTES } from '@/router/paths'
+import { contactPath, ROUTES } from '@/router/paths'
 
 export const hero = {
-  eyebrow: 'Launching first in Nigeria',
-  title: 'Car trouble? A trusted mechanic is one tap away.',
+  title: 'Car trouble? A trusted mechanic is',
+  highlight: 'one tap away.',
   text: 'Autowave connects car owners with certified mechanics, emergency towing and AI diagnostics, on demand, across Africa.',
   actions: [
-    { label: 'Join the waitlist', icon: Users, prefill: { role: ROLE.driver } },
-    { label: "I'm a mechanic", icon: Wrench, prefill: { role: ROLE.mechanic } },
+    { label: 'Join the waitlist', icon: Users, variant: 'gold', prefill: { role: ROLE.driver } },
+    { label: "I'm a mechanic", icon: Wrench, variant: 'inverse', prefill: { role: ROLE.mechanic } },
   ],
 }
 
@@ -191,17 +192,7 @@ export const services = {
   eyebrow: 'Services',
   title: 'Everything your vehicle needs',
   text: 'One platform for every part of owning, fixing and understanding a vehicle, and the circular infrastructure behind it.',
-  items: [
-    { icon: Wrench, title: 'Mechanic on demand', text: 'Certified mechanics at your location or a trusted workshop nearby.' },
-    { icon: Truck, title: 'Emergency towing', text: '24/7 towing, roadside recovery and fuel delivery.' },
-    { icon: Cpu, title: 'AI diagnostics', text: 'Understand what is wrong before anyone touches your car.' },
-    { icon: Store, title: 'Spare parts marketplace', text: 'Genuine parts from verified suppliers, priced upfront.' },
-    { icon: GraduationCap, title: 'Autowave Learn', text: 'Practical, AI-assisted auto-engineering courses.' },
-    { icon: BatteryCharging, title: 'EV & battery care', text: 'Diagnostics, refurbishment and battery health analytics.' },
-    { icon: Recycle, title: 'Battery recycling', text: 'Collection centres and lithium recovery partnerships.' },
-    { icon: Ship, title: 'Marine recycling', text: 'Responsible ship dismantling and scrap metal recovery.' },
-    { icon: Users, title: 'Fleets & business', text: 'Fleet management, compliance tracking and priority recovery.' },
-  ],
+  items: serviceItems,
   cta: { label: 'See all services', to: ROUTES.services },
 }
 
@@ -220,7 +211,7 @@ export const mission = {
   id: 'about',
   title: 'Building a sustainable mobility ecosystem for Africa',
   text: 'Autowave is an automotive engineering, repair and electric mobility start-up connecting vehicle owners, EV users, mechanics, battery specialists and recycling partners.',
-  cta: { label: 'Partner with us', href: 'mailto:support@autowave.africa' },
+  cta: { label: 'Partner with us', to: contactPath('partner') },
   tagline: '“From everyday transport wahala to beta life, na Autowave dey run am.”',
   stats: [
     { value: '$45B+', label: 'African automotive industry, every year' },
@@ -232,6 +223,7 @@ export const mission = {
 export const faq = {
   id: 'faq',
   title: 'Frequently Asked Questions',
+  contact: { text: 'Still have a question?', label: 'Contact support', to: contactPath('support') },
   items: [
     {
       title: 'When does Autowave launch?',

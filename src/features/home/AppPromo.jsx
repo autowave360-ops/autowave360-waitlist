@@ -21,7 +21,7 @@ export default function AppPromo({ title, text, steps, storeLabel }) {
             {steps.map((step) => (
               <li
                 key={step}
-                className="flex items-center gap-3.5 text-[15px] [counter-increment:step] before:grid before:size-7 before:shrink-0 before:place-items-center before:rounded-full before:border before:border-white/40 before:text-[13px] before:font-semibold before:content-[counter(step)]"
+                className="flex items-center gap-3.5 text-[15px] [counter-increment:step] before:grid before:size-7 before:shrink-0 before:place-items-center before:rounded-full before:border before:border-gold/60 before:text-gold before:text-[13px] before:font-semibold before:content-[counter(step)]"
               >
                 {step}
               </li>

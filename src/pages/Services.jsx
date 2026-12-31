@@ -16,7 +16,7 @@ export default function Services() {
         <h2 className="sr-only">All services</h2>
         <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(280px,100%),1fr))] gap-5">
           {services.items.map((item) => (
-            <li key={item.title}>
+            <li key={item.id}>
               <ServiceCard {...item} />
             </li>
           ))}

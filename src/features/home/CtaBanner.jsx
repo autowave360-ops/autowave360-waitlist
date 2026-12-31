@@ -11,7 +11,7 @@ export default function CtaBanner({ title, text, cta, preview }) {
         <div className="to-900:pr-(--gutter)">
           <h2 className="mb-6 text-[clamp(40px,5vw,64px)] leading-[1.1] font-bold tracking-[-0.02em]">{title}</h2>
           <p className="mb-8 max-w-[460px] text-[18px] leading-[1.6] text-white/92">{text}</p>
-          <WaitlistButton variant="inverse" size="lg" prefill={cta.prefill}>
+          <WaitlistButton variant="gold" size="lg" prefill={cta.prefill}>
             {cta.label}
           </WaitlistButton>
         </div>

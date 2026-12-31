@@ -34,7 +34,7 @@ export default function VehicleHealthCard({ vehicle, score, change, note, ranges
       <p className="mt-1 text-[15px] text-muted">{note}</p>
 
       <svg
-        className="mt-6 mb-4 block h-[180px] w-full text-black"
+        className="mt-6 mb-4 block h-[180px] w-full text-gold-deep"
         viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}
         preserveAspectRatio="none"
       >

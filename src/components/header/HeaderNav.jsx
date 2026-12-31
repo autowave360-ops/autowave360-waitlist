@@ -1,17 +1,19 @@
 import { NavLink } from 'react-router-dom'
+import NavDropdown from './NavDropdown'
+import { navItemClass } from './navItemClass'
 
 export default function HeaderNav({ items }) {
   return (
-    <nav className="ml-auto flex items-center gap-8 to-1024:hidden" aria-label="Primary">
-      {items.map(({ label, to }) => (
-        <NavLink
-          key={to}
-          to={to}
-          className="text-[17px] whitespace-nowrap text-white/90 decoration-2 underline-offset-8 transition-colors hover:text-white aria-[current=page]:text-white aria-[current=page]:underline"
-        >
-          {label}
-        </NavLink>
-      ))}
+    <nav className="flex items-center gap-1 to-1024:hidden" aria-label="Primary">
+      {items.map((item) =>
+        item.columns ? (
+          <NavDropdown key={item.label} {...item} />
+        ) : (
+          <NavLink key={item.label} to={item.to} className={({ isActive }) => navItemClass(isActive)}>
+            {item.label}
+          </NavLink>
+        ),
+      )}
     </nav>
   )
 }

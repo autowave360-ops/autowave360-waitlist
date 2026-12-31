@@ -55,7 +55,7 @@ function Cell({ type, value }) {
       <span className="flex items-center gap-3">
         {Icon && (
           <span
-            className="grid size-11 shrink-0 place-items-center rounded-full bg-black text-white"
+            className="grid size-11 shrink-0 place-items-center rounded-full bg-black text-gold"
             aria-hidden="true"
           >
             <Icon size={18} />

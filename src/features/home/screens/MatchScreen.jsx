@@ -43,10 +43,10 @@ export default function MatchScreen() {
           <span className="grid size-10 place-items-center rounded-full bg-black font-bold text-white">TA</span>
           <div>
             <p className="inline-flex items-center gap-1 font-semibold">
-              Tunde A. <BadgeCheck size={14} />
+              Tunde A. <BadgeCheck size={14} className="text-gold" />
             </p>
             <p className="text-muted">
-              <Star size={11} fill="currentColor" /> 4.9 · 312 jobs
+              <Star size={11} fill="currentColor" className="text-gold" /> 4.9 · 312 jobs
             </p>
           </div>
         </div>

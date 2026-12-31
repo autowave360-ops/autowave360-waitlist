@@ -19,17 +19,17 @@ export default function Header({ overlay = false }) {
     <>
       <header
         className={cn(
-          'top-0 z-50 text-white transition-[background-color,box-shadow,backdrop-filter] duration-300',
+          'top-0 z-50 text-white has-[[aria-expanded=true]]:bg-night transition-[background-color,box-shadow,backdrop-filter] duration-300',
           overlay ? 'fixed inset-x-0' : 'sticky',
           (!overlay || scrolled) &&
-            'bg-[rgba(10,10,10,0.88)] shadow-[0_1px_0_rgba(255,255,255,0.08)] [backdrop-filter:saturate(140%)_blur(14px)]',
+            'bg-[rgba(10,10,10,0.88)] shadow-[0_1px_0_rgba(200,164,92,0.28)] [backdrop-filter:saturate(140%)_blur(14px)]',
         )}
       >
-        <div className="page flex h-(--header-h) items-center gap-8">
+        <div className="page grid h-(--header-h) grid-cols-[1fr_auto_1fr] items-center gap-6 to-1024:flex">
           <Logo tone="light" />
           <HeaderNav items={primaryNav} />
 
-          <div className="ml-auto flex items-center gap-7 to-1024:gap-4">
+          <div className="ml-auto flex items-center gap-4">
             <WaitlistButton variant="inverse" size="sm" prefill={headerCta.waitlist} className="to-480:hidden">
               {headerCta.label} <ArrowRight size={16} />
             </WaitlistButton>

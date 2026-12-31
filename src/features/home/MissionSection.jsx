@@ -16,7 +16,7 @@ export default function MissionSection({ id, title, text, cta, tagline, stats })
         <div className="to-960:pr-(--gutter)">
           <h2 className="mb-6 text-[clamp(40px,5vw,64px)] leading-[1.1] font-bold tracking-[-0.03em]">{title}</h2>
           <p className="mb-8 text-[18px] leading-[1.6] text-ink-soft">{text}</p>
-          <Button href={cta.href}>{cta.label}</Button>
+          <Button to={cta.to}>{cta.label}</Button>
         </div>
 
         <div className="flex min-h-[560px] flex-col justify-between gap-14 rounded-l-xl bg-panel p-14 text-white to-960:min-h-0 to-960:px-8 to-960:py-10">
