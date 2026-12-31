@@ -1,10 +1,18 @@
-import './Stat.css'
+import { cn } from '@/utils/cn'
 
-export default function Stat({ value, label }) {
+/** @param {boolean} compact smaller number, for rows of stats */
+export default function Stat({ value, label, compact = false }) {
   return (
-    <div className="stat">
-      <p className="stat__value">{value}</p>
-      <p className="stat__label">{label}</p>
+    <div>
+      <p
+        className={cn(
+          'mb-2 font-display leading-none font-medium',
+          compact ? 'text-[clamp(32px,3.2vw,44px)]' : 'text-[clamp(40px,4.4vw,52px)]',
+        )}
+      >
+        {value}
+      </p>
+      <p className="max-w-[280px] text-[15px] opacity-75">{label}</p>
     </div>
   )
 }

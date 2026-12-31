@@ -1,6 +1,5 @@
 import { CircleAlert } from 'lucide-react'
 import { cn } from '@/utils/cn'
-import './form.css'
 
 export const errorId = (id) => `${id}-error`
 
@@ -10,11 +9,21 @@ export const errorProps = (id, error) => ({
   'aria-describedby': error ? errorId(id) : undefined,
 })
 
-export function FieldError({ id, children }) {
+export const inputClass =
+  'h-12 w-full rounded-base border-2 border-transparent bg-surface px-4 text-[16px] transition-colors placeholder:text-muted placeholder:opacity-100 hover:bg-surface-hover focus:border-ink focus:bg-white aria-invalid:border-danger'
+
+export function FieldError({ id, className, children }) {
   if (!children) return null
 
   return (
-    <p className="field__error" id={errorId(id)} role="alert">
+    <p
+      className={cn(
+        'mt-1.5 flex animate-[rise_0.25s_var(--ease-soft)_both] items-center gap-1.5 text-[14px] text-danger',
+        className,
+      )}
+      id={errorId(id)}
+      role="alert"
+    >
       <CircleAlert size={14} aria-hidden="true" />
       {children}
     </p>
@@ -24,9 +33,9 @@ export function FieldError({ id, children }) {
 /** Label + control + error message. */
 export default function FormField({ id, label, error, className, children }) {
   return (
-    <div className={cn('field', error && 'field--invalid', className)}>
+    <div className={cn('mb-4', className)}>
       {label && (
-        <label className="field__label" htmlFor={id}>
+        <label className="mb-2 block text-[15px] font-medium" htmlFor={id}>
           {label}
         </label>
       )}

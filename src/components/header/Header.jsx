@@ -7,7 +7,6 @@ import { WaitlistButton } from '@/features/waitlist'
 import { cn } from '@/utils/cn'
 import HeaderNav from './HeaderNav'
 import MobileMenu from './MobileMenu'
-import './Header.css'
 
 const SOLID_AFTER_PX = 24
 
@@ -18,28 +17,35 @@ export default function Header({ overlay = false }) {
 
   return (
     <>
-      <header className={cn('header', overlay && 'header--overlay', (!overlay || scrolled) && 'header--solid')}>
-        <div className="container header__bar">
+      <header
+        className={cn(
+          'top-0 z-50 text-white transition-[background-color,box-shadow,backdrop-filter] duration-300',
+          overlay ? 'fixed inset-x-0' : 'sticky',
+          (!overlay || scrolled) &&
+            'bg-[rgba(10,10,10,0.88)] shadow-[0_1px_0_rgba(255,255,255,0.08)] [backdrop-filter:saturate(140%)_blur(14px)]',
+        )}
+      >
+        <div className="page flex h-(--header-h) items-center gap-8">
           <Logo tone="light" />
           <HeaderNav items={primaryNav} />
 
-          <div className="header__actions">
-            <WaitlistButton variant="inverse" size="sm" prefill={headerCta.waitlist} className="header__cta">
+          <div className="ml-auto flex items-center gap-7 to-1024:gap-4">
+            <WaitlistButton variant="inverse" size="sm" prefill={headerCta.waitlist} className="to-480:hidden">
               {headerCta.label} <ArrowRight size={16} />
             </WaitlistButton>
-            <button type="button" className="header__burger" aria-label="Open menu" onClick={() => setMenuOpen(true)}>
+            <button
+              type="button"
+              className="hidden text-white to-1024:grid"
+              aria-label="Open menu"
+              onClick={() => setMenuOpen(true)}
+            >
               <Menu size={26} />
             </button>
           </div>
         </div>
       </header>
 
-      <MobileMenu
-        open={menuOpen}
-        onClose={() => setMenuOpen(false)}
-        items={primaryNav}
-        cta={headerCta}
-      />
+      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} items={primaryNav} cta={headerCta} />
     </>
   )
 }

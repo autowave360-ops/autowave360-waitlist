@@ -17,9 +17,10 @@ export default function WaitlistDetails({ role, interest, prefill, onBack, onSuc
   })
 
   return (
-    <form className="waitlist-details" onSubmit={handleSubmit} noValidate>
+    <form onSubmit={handleSubmit} noValidate>
       <WaitlistStep
         {...waitlistCopy.details}
+        compact
         onBack={onBack}
         action={
           <Button type="submit" loading={isSubmitting}>
@@ -27,12 +28,12 @@ export default function WaitlistDetails({ role, interest, prefill, onBack, onSuc
           </Button>
         }
       >
-        <div className="waitlist-details__row">
+        <div className="grid grid-cols-[1fr_1fr] gap-4 to-600:grid-cols-[1fr] to-600:gap-0">
           <TextField label="First name" autoComplete="given-name" {...register('firstName')} />
           <TextField label="Last name" autoComplete="family-name" {...register('lastName')} />
         </div>
 
-        <div className="waitlist-details__row">
+        <div className="grid grid-cols-[1fr_1fr] gap-4 to-600:grid-cols-[1fr] to-600:gap-0">
           <TextField type="email" label="Email" icon={Mail} autoComplete="email" {...register('email')} />
           <TextField
             type="tel"
@@ -44,7 +45,7 @@ export default function WaitlistDetails({ role, interest, prefill, onBack, onSuc
           />
         </div>
 
-        <div className="waitlist-details__row">
+        <div className="grid grid-cols-[1fr_1fr] gap-4 to-600:grid-cols-[1fr] to-600:gap-0">
           <SelectField label="Country" options={countries} autoComplete="country-name" {...register('country')} />
           <TextField label="City" icon={MapPin} autoComplete="address-level2" {...register('city')} />
         </div>

@@ -1,33 +1,37 @@
 import { BadgeCheck, CircleCheck, Star } from 'lucide-react'
-import './VerificationCard.css'
 
 /** Illustration: a verified mechanic profile. @param {string[]} checks */
 export default function VerificationCard({ checks }) {
   return (
-    <div className="verification-card" aria-hidden="true">
-      <div className="verification-card__profile">
-        <span className="verification-card__avatar">TA</span>
+    <div className="mx-auto max-w-[460px] rounded-xl border border-line bg-white p-7 shadow-card" aria-hidden="true">
+      <div className="flex items-center gap-4 border-b border-line pb-6">
+        <span className="grid size-14 place-items-center rounded-full bg-black font-display text-[18px] font-semibold text-white">
+          TA
+        </span>
         <div>
-          <p className="verification-card__name">
+          <p className="flex items-center gap-1.5 font-display text-[20px] font-semibold">
             Tunde A. <BadgeCheck size={18} />
           </p>
-          <p className="verification-card__meta">
+          <p className="flex items-center gap-1.5 text-[14px] text-muted">
             <Star size={13} fill="currentColor" /> 4.9 · Engine & electrical · Lagos
           </p>
         </div>
       </div>
 
-      <p className="verification-card__label">Verification</p>
-      <ul className="verification-card__checks">
+      <p className="mt-5 mb-1 text-[12px] font-semibold tracking-[0.08em] text-muted uppercase">Verification</p>
+      <ul>
         {checks.map((check) => (
-          <li key={check}>
+          <li
+            key={check}
+            className="flex items-center justify-between border-b border-line py-3.5 text-[15px] font-medium"
+          >
             <span>{check}</span>
             <CircleCheck size={20} />
           </li>
         ))}
       </ul>
 
-      <div className="verification-card__footer">
+      <div className="mt-5 flex items-center justify-between rounded-md bg-black px-4 py-3.5 text-[14px] text-white">
         <span>Status</span>
         <strong>Verified mechanic</strong>
       </div>

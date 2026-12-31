@@ -1,5 +1,4 @@
 import { cn } from '@/utils/cn'
-import './Feature.css'
 
 /**
  * Icon + text block.
@@ -7,14 +6,24 @@ import './Feature.css'
  * `stacked`: icon in a soft tile above the text.
  */
 export default function Feature({ icon: Icon, title, text, variant = 'inline', className }) {
+  const stacked = variant === 'stacked'
+
   return (
-    <div className={cn('feature', `feature--${variant}`, className)}>
-      <span className="feature__icon" aria-hidden="true">
-        <Icon size={variant === 'stacked' ? 26 : 18} strokeWidth={1.8} />
+    <div className={cn('flex items-start', stacked ? 'flex-col gap-5' : 'gap-3.5', className)}>
+      <span
+        className={cn(
+          'grid shrink-0 place-items-center',
+          stacked
+            ? 'size-14 rounded-md bg-surface group-data-[tone=muted]/section:bg-white'
+            : 'size-10 rounded-full bg-black text-white',
+        )}
+        aria-hidden="true"
+      >
+        <Icon size={stacked ? 26 : 18} strokeWidth={1.8} />
       </span>
       <div>
-        {title && <h3 className="feature__title">{title}</h3>}
-        {text && <p className="feature__text">{text}</p>}
+        {title && <h3 className="mb-1 font-body text-[17px] font-semibold">{title}</h3>}
+        {text && <p className="text-[15px] leading-[1.55] text-muted">{text}</p>}
       </div>
     </div>
   )

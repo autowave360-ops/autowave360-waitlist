@@ -39,9 +39,14 @@ export default function WaitlistSuccess({ entry, onDone }) {
         </>
       }
     >
-      <ol className="waitlist-success__steps">
+      <ol className="grid gap-3.5 rounded-lg bg-surface-alt p-6 [counter-reset:step]">
         {nextSteps.map((step) => (
-          <li key={step}>{step}</li>
+          <li
+            key={step}
+            className="flex gap-3 text-[15px] [counter-increment:step] before:grid before:size-6 before:shrink-0 before:place-items-center before:rounded-full before:bg-black before:text-[13px] before:font-semibold before:text-white before:content-[counter(step)]"
+          >
+            {step}
+          </li>
         ))}
       </ol>
     </WaitlistStep>

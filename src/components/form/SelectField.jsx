@@ -1,6 +1,6 @@
 import { ChevronDown } from 'lucide-react'
 import { cn } from '@/utils/cn'
-import FormField, { errorProps } from './FormField'
+import FormField, { errorProps, inputClass } from './FormField'
 
 const toOption = (option) => (typeof option === 'string' ? { value: option, label: option } : option)
 
@@ -11,9 +11,20 @@ const toOption = (option) => (typeof option === 'string' ? { value: option, labe
 export default function SelectField({ id, label, error, options, placeholder, icon: Icon, className, ...selectProps }) {
   return (
     <FormField id={id} label={label} error={error} className={className}>
-      <div className={cn('input-group', Icon && 'input-group--leading')}>
-        {Icon && <Icon size={18} className="input-group__lead" aria-hidden="true" />}
-        <select id={id} className="input input--select" {...errorProps(id, error)} {...selectProps}>
+      <div className="relative">
+        {Icon && (
+          <Icon
+            size={18}
+            className="pointer-events-none absolute top-1/2 left-4 -mt-[9px] text-ink"
+            aria-hidden="true"
+          />
+        )}
+        <select
+          id={id}
+          className={cn(inputClass, 'cursor-pointer appearance-none pr-12 invalid:text-muted', Icon && 'pl-[46px]')}
+          {...errorProps(id, error)}
+          {...selectProps}
+        >
           {placeholder && (
             <option value="" disabled>
               {placeholder}
@@ -25,7 +36,11 @@ export default function SelectField({ id, label, error, options, placeholder, ic
             </option>
           ))}
         </select>
-        <ChevronDown size={18} className="input-group__trail" aria-hidden="true" />
+        <ChevronDown
+          size={18}
+          className="pointer-events-none absolute top-1/2 right-4 -mt-[9px] text-ink"
+          aria-hidden="true"
+        />
       </div>
     </FormField>
   )

@@ -6,7 +6,6 @@ import WaitlistDetails from './WaitlistDetails'
 import WaitlistMedia from './WaitlistMedia'
 import WaitlistStep from './WaitlistStep'
 import WaitlistSuccess from './WaitlistSuccess'
-import './waitlist.css'
 
 // Indexes double as the Stepper position; `done` marks every step complete.
 const STEP = { role: 0, interest: 1, details: 2, done: 3 }
@@ -30,15 +29,21 @@ export default function WaitlistFlow({ prefill = {}, onDone }) {
   )
 
   return (
-    <div className="waitlist">
+    <div className="grid h-[min(760px,calc(100dvh-32px))] grid-cols-[minmax(0,37fr)_minmax(0,63fr)] to-860:flex to-860:h-auto to-860:max-h-[calc(100dvh-32px)] to-860:flex-col to-600:max-h-[calc(100dvh-24px)]">
       <WaitlistMedia pitch={role ? roles[role].pitch : waitlistCopy.pitch} />
 
-      <div className="waitlist__main">
-        <Stepper className="waitlist__stepper" steps={waitlistSteps} current={step} />
+      <div className="flex min-h-0 flex-col overflow-y-auto px-18 pt-12 pb-11 to-860:px-10 to-860:pt-22 to-860:pb-10 to-600:px-5 to-600:pt-18 to-600:pb-7">
+        <Stepper className="mx-auto mb-11 w-full max-w-[520px] to-600:mb-9" steps={waitlistSteps} current={step} />
 
         {step === STEP.role && (
           <WaitlistStep key="role" {...waitlistCopy.role} action={continueButton(!role, STEP.interest)}>
-            <ChoiceGroup name="role" label={waitlistCopy.role.title} options={roleOptions} value={role} onChange={chooseRole} />
+            <ChoiceGroup
+              name="role"
+              label={waitlistCopy.role.title}
+              options={roleOptions}
+              value={role}
+              onChange={chooseRole}
+            />
           </WaitlistStep>
         )}
 

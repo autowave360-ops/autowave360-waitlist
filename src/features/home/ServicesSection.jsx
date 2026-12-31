@@ -2,7 +2,6 @@ import { ArrowRight } from 'lucide-react'
 import { ServiceCard } from '@/components/cards'
 import { Button, CarouselArrows, CarouselTrack, Section } from '@/components/ui'
 import { useCarousel } from '@/hooks'
-import './ServicesSection.css'
 
 export default function ServicesSection({ id, eyebrow, title, text, items, cta }) {
   const { trackRef, onScroll, scrollPage, atStart, atEnd } = useCarousel()
@@ -12,7 +11,15 @@ export default function ServicesSection({ id, eyebrow, title, text, items, cta }
   )
 
   return (
-    <Section id={id} eyebrow={eyebrow} title={title} subtitle={text} action={arrows} tone="alt" className="services">
+    <Section
+      id={id}
+      eyebrow={eyebrow}
+      title={title}
+      subtitle={text}
+      action={arrows}
+      tone="alt"
+      spacing="py-28 to-760:py-18"
+    >
       <CarouselTrack
         ref={trackRef}
         onScroll={onScroll}
@@ -22,7 +29,7 @@ export default function ServicesSection({ id, eyebrow, title, text, items, cta }
         renderItem={(item) => <ServiceCard {...item} />}
       />
 
-      <div className="services__actions">
+      <div className="mt-16 flex justify-center">
         <Button to={cta.to}>
           {cta.label} <ArrowRight size={16} />
         </Button>

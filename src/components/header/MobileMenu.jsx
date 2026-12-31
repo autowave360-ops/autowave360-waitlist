@@ -6,16 +6,26 @@ import { WaitlistButton } from '@/features/waitlist'
 export default function MobileMenu({ open, onClose, items, cta }) {
   return (
     <Drawer open={open} onClose={onClose} label="Menu">
-      <div className="mobile-menu__top">
+      <div className="mb-6 flex items-center justify-between">
         <Logo />
-        <button type="button" className="mobile-menu__close" aria-label="Close menu" onClick={onClose}>
+        <button
+          type="button"
+          className="text-ink [&_svg]:inline [&_svg]:align-baseline"
+          aria-label="Close menu"
+          onClick={onClose}
+        >
           <X size={24} />
         </button>
       </div>
 
-      <nav className="mobile-menu__nav" aria-label="Mobile">
+      <nav className="mb-6 flex flex-col" aria-label="Mobile">
         {items.map(({ label, to }) => (
-          <NavLink key={to} to={to} className="mobile-menu__link" onClick={onClose}>
+          <NavLink
+            key={to}
+            to={to}
+            className="border-b border-line py-4 text-left font-display text-[22px] font-medium aria-[current=page]:font-bold"
+            onClick={onClose}
+          >
             {label}
           </NavLink>
         ))}

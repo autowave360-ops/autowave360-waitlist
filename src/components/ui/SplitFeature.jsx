@@ -1,7 +1,6 @@
 import { cn } from '@/utils/cn'
 import Feature from './Feature'
 import Section from './Section'
-import './SplitFeature.css'
 
 /**
  * Two-column section: copy, feature list and actions on one side, any media on the other.
@@ -10,13 +9,15 @@ import './SplitFeature.css'
 export default function SplitFeature({ id, title, text, features = [], media, actions, note, reverse, tone, rounded }) {
   return (
     <Section id={id} tone={tone} rounded={rounded}>
-      <div className={cn('split-feature', reverse && 'split-feature--reverse')}>
-        <div className="split-feature__body">
-          <h2 className="split-feature__title">{title}</h2>
-          {text && <p className="split-feature__text">{text}</p>}
+      <div className={'grid grid-cols-[1fr_1fr] items-center gap-16 to-860:grid-cols-[1fr] to-860:gap-10'}>
+        <div>
+          <h2 className="mb-8 text-[clamp(34px,4.2vw,48px)] leading-[1.3] font-medium text-ink-soft to-860:mb-5">
+            {title}
+          </h2>
+          {text && <p className="mb-8 text-[18px] leading-[1.6] text-ink-soft">{text}</p>}
 
           {features.length > 0 && (
-            <ul className="split-feature__features">
+            <ul className="mb-9 grid gap-5">
               {features.map((feature) => (
                 <li key={feature.title}>
                   <Feature {...feature} />
@@ -25,11 +26,11 @@ export default function SplitFeature({ id, title, text, features = [], media, ac
             </ul>
           )}
 
-          {actions && <div className="split-feature__actions">{actions}</div>}
-          {note && <p className="split-feature__note">{note}</p>}
+          {actions && <div className="flex flex-wrap items-center gap-4">{actions}</div>}
+          {note && <p className="mt-5 text-[14px] text-muted">{note}</p>}
         </div>
 
-        <div className="split-feature__media">{media}</div>
+        <div className={cn('min-w-0', reverse && '-order-1 to-860:order-0')}>{media}</div>
       </div>
     </Section>
   )
