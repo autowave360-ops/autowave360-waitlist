@@ -1,0 +1,50 @@
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.feature__icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: inherit;
+}
+
+.feature__title {
+  margin-bottom: 4px;
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.feature__text {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.feature--inline .feature__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--white);
+  background: var(--black);
+}
+
+/* Stacked: icon in a soft tile above the text */
+.feature--stacked {
+  flex-direction: column;
+  gap: 20px;
+}
+
+.feature--stacked .feature__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.section--muted .feature--stacked .feature__icon {
+  background: var(--white);
+}

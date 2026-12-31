@@ -1,0 +1,63 @@
+/* Track */
+.carousel-track {
+  --per-view: 3.2;
+  --gap: 12px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+  gap: var(--gap);
+  padding: 4px 0 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-track__slide {
+  scroll-snap-align: start;
+}
+
+@media (max-width: 860px) {
+  .carousel-track {
+    --per-view: 2.2;
+  }
+}
+
+@media (max-width: 560px) {
+  .carousel-track {
+    --per-view: 1.2;
+  }
+}
+
+/* Arrows */
+.carousel-arrows {
+  display: flex;
+  gap: 12px;
+}
+
+.carousel-arrows__button {
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: transparent;
+  transition: background-color 0.2s, color 0.2s, opacity 0.2s;
+}
+
+.carousel-arrows__button:hover:not(:disabled) {
+  color: var(--white);
+  background: var(--black);
+}
+
+.carousel-arrows__button:disabled {
+  border-color: var(--line-strong);
+  color: var(--line-strong);
+  cursor: default;
+}

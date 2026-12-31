@@ -1,0 +1,65 @@
+.accordion__item {
+  border-bottom: 1px solid var(--line);
+}
+
+.accordion__item:last-child {
+  border-bottom: 0;
+}
+
+.accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 36px 0;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--black);
+}
+
+.accordion__icon {
+  flex-shrink: 0;
+  transition: transform 0.3s var(--ease);
+}
+
+.accordion__item--open .accordion__icon {
+  transform: rotate(45deg);
+}
+
+/* Animates height smoothly without measuring content. */
+.accordion__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s var(--ease);
+}
+
+.accordion__item--open .accordion__panel {
+  grid-template-rows: 1fr;
+}
+
+.accordion__content {
+  overflow: hidden;
+}
+
+.accordion__content p {
+  margin-bottom: 32px;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  background: var(--white);
+}
+
+@media (max-width: 760px) {
+  .accordion__trigger {
+    padding: 24px 0;
+    font-size: 16px;
+  }
+  .accordion__content p {
+    font-size: 15px;
+  }
+}

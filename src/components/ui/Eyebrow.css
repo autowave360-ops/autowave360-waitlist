@@ -1,0 +1,30 @@
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 28px;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: #ececec;
+}
+
+.eyebrow--link {
+  transition: background-color 0.2s;
+}
+
+.eyebrow--link:hover {
+  background: var(--white);
+}
+
+.eyebrow svg {
+  transition: transform 0.2s var(--ease);
+}
+
+.eyebrow--link:hover svg {
+  transform: translateX(3px);
+}
